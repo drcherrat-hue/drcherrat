@@ -1,2 +1,0 @@
-import {notFound} from 'next/navigation';import {isAdmin} from '@/lib/session';import AdminPanel from '@/components/AdminPanel';
-export default async function AdminPage({params}:{params:Promise<{adminSecret:string}>}){const {adminSecret}=await params;if(!process.env.ADMIN_PATH_SECRET||adminSecret!==process.env.ADMIN_PATH_SECRET)notFound();if(!await isAdmin())return <AdminPanel loggedIn={false}/>;return <AdminPanel loggedIn={true}/>}
