@@ -1,0 +1,2 @@
+import {NextResponse} from 'next/server';import {adminDb} from '@/lib/supabase';
+export async function GET(){try{const {data,error}=await adminDb().from('site_settings').select('value').eq('id','main').maybeSingle();if(error)throw error;const value=data?.value||{};return NextResponse.json({settings:value.published===false?{...value,services:[],gallery:[],posts:[]}:value},{headers:{'Cache-Control':'no-store, max-age=0'}})}catch{return NextResponse.json({settings:{}})}}
